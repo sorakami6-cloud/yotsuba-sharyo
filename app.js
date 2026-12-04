@@ -35,7 +35,7 @@ const db = initializeFirestore(fbApp, { localCache: persistentLocalCache({ tabMa
 const storage = getStorage(fbApp);
 
 /* ---------- 定数 ---------- */
-const APP_VERSION = "29"; // 版の番号（名前のメニューの下に出す）。sw.js の CACHE（sharyo-v○○）と同じ番号にする
+const APP_VERSION = "30"; // 版の番号（名前のメニューの下に出す）。sw.js の CACHE（sharyo-v○○）と同じ番号にする
 const TYPES = ["トラック", "バン", "普通車"];
 const SHOP_NAME = "トラストワン"; // 整備工場（子会社）の名前。専用ページは shop.html
 const LABEL = { free: "空き", use: "使用中", fix: "修理中", own: "専用", insp: "車検中" };
@@ -802,7 +802,8 @@ function toRanges(days) {
 const multi = () => form.mode === "multi"; // 予約カレンダーの選び方：続けて（借りる日→返す日）／飛び飛び（1日ずつ）
 // 予約画面のカレンダー（今月と来月を縦に並べる）
 function rangeMonth(y, m, blocked) {
-  const t = ymd(today()), first = new Date(y, m, 1), n = new Date(y, m + 1, 0).getDate(), e = form.e || form.s;
+  const first = new Date(y, m, 1); y = first.getFullYear(); m = first.getMonth(); // 12月の「来月」（m＝12）は、次の年の1月に直す（版30）
+  const t = ymd(today()), n = new Date(y, m + 1, 0).getDate(), e = form.e || form.s;
   const picked = new Set(multi() ? form.days || [] : []);
   let h = `<div class="rc-cal"><h3>${y}年${m + 1}月</h3><div class="rc-wk">${[...DOW].map((w, i) => `<div class="${i === 0 ? "sun" : i === 6 ? "sat" : ""}">${w}</div>`).join("")}</div><div class="rc-grid">`;
   for (let i = 0; i < first.getDay(); i++) h += `<div></div>`;
